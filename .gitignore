@@ -1,0 +1,6 @@
+# Model files
+models/
+*.keras
+*.h5
+*.pth
+*.pt

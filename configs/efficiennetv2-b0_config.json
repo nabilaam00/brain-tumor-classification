@@ -1,0 +1,74 @@
+{
+  "model": {
+    "name": "EfficientNetV2B0_BrainTumor",
+    "architecture": "EfficientNetV2B0",
+    "weights": "imagenet",
+    "include_top": false,
+    "pooling": "avg",
+    "include_preprocessing": true,
+    "trainable_backbone": true,
+    "backbone_training_mode": false,
+    "input_shape": [224, 224, 3],
+    "num_classes": 4,
+    "classifier_activation": null,
+    "output": "logits"
+  },
+  "data": {
+    "dataset": "masoudnickparvar/brain-tumor-mri-dataset",
+    "class_names": ["glioma", "meningioma", "notumor", "pituitary"],
+    "class_to_idx": {
+      "glioma": 0,
+      "meningioma": 1,
+      "notumor": 2,
+      "pituitary": 3
+    },
+    "n_train": 4480,
+    "n_val": 1120,
+    "n_test": 1600,
+    "validation_split": 0.2,
+    "stratified": true,
+    "split_random_state": 42
+  },
+  "preprocessing": {
+    "color_conversion": "grayscale, repeated to 3 channels",
+    "image_size": 224,
+    "resize_interpolation": "INTER_AREA",
+    "h5_scaling": "image / 255",
+    "h5_mean": [0.456, 0.406, 0.485],
+    "h5_std": [0.224, 0.225, 0.229],
+    "model_input_range": [0, 255]
+  },
+  "training": {
+    "seed": 42,
+    "batch_size": 32,
+    "epochs": 20,
+    "learning_rate": 0.0001,
+    "optimizer": "Adam",
+    "loss": "SparseCategoricalCrossentropy",
+    "from_logits": true,
+    "metrics": ["accuracy"],
+    "steps_per_epoch": 140,
+    "validation_steps": 35,
+    "test_steps": 50,
+    "checkpoint": {
+      "filename": "efficientnetv2b0_best.keras",
+      "monitor": "val_loss",
+      "mode": "min",
+      "save_best_only": true
+    }
+  },
+  "augmentation": {
+    "HorizontalFlip": { "p": 0.5 },
+    "VerticalFlip": { "p": 0.5 },
+    "Rotate": { "limit": 15, "p": 0.5 },
+    "RandomBrightnessContrast": {
+      "brightness_limit": 0.1,
+      "contrast_limit": 0.1,
+      "p": 0.5
+    },
+    "ElasticTransform": { "alpha": 1.0, "sigma": 50.0, "p": 0.2 }
+  },
+  "environment": {
+    "tensorflow": "2.21.0"
+  }
+}

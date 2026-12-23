@@ -1,0 +1,32 @@
+{
+    "model": "ResNet152",
+    "pretrained": "ImageNet-1K-V2",
+    "image_size": 224,
+    "num_classes": 4,
+    "class_names": [
+        "glioma",
+        "meningioma",
+        "notumor",
+        "pituitary"
+    ],
+    "class_to_idx": {
+        "glioma": 0,
+        "meningioma": 1,
+        "notumor": 2,
+        "pituitary": 3
+    },
+    "batch_size": 32,
+    "epochs": 20,
+    "learning_rate": 0.0001,
+    "optimizer": "Adam",
+    "loss_function": "CrossEntropyLoss",
+    "best_epoch": 18,
+    "metrics": {
+        "Accuracy": 0.94375,
+        "Precision": 0.9463183911568629,
+        "Recall": 0.94375,
+        "F1-score": 0.9425375017239859,
+        "AUC": 0.98886484375,
+        "Cohen's Kappa": 0.925
+    }
+}
